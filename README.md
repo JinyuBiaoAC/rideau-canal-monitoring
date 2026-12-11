@@ -93,7 +93,11 @@ The dashboard reported Online and the overall simulated safety status was Unsafe
 | --- | --- |
 | 1. Registered devices | [IoT Hub devices](screenshots/01-iot-hub-devices.png) |
 | 2. Telemetry received | [IoT Hub metrics](screenshots/02-iot-hub-metrics.png) |
-| 3. Stream Analytics SQL | [Query editor](screenshots/03-stream-analytics-query.png) |
+| 3. Stream Analytics SQL | ![Stream Analytics Query Part 1](screenshots/03-stream-analytics-query(1).png)
+
+![Stream Analytics Query Part 2](screenshots/03-stream-analytics-query(2).png)
+
+![Stream Analytics Query Part 3](screenshots/03-stream-analytics-query(3).png) |
 | 4. Running job | [Job status](screenshots/04-stream-analytics-running.png) |
 | 5. Aggregated documents | [Cosmos DB Data Explorer](screenshots/05-cosmos-db-data.png) |
 | 6. Historical files | [Blob Storage archive](screenshots/06-blob-storage-files.png) |
