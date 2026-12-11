@@ -1,0 +1,22 @@
+digraph Rideau {
+ graph [rankdir=TB, bgcolor="white", pad=0.24, nodesep=0.28, ranksep=0.42, fontname="DejaVu Sans", labelloc=t, label="Rideau Canal Skateway | Monitoring Architecture", fontsize=22];
+ node [shape=box, style="rounded,filled", fillcolor="#F1F5F9", color="#64748B", fontname="DejaVu Sans", fontsize=12, margin="0.20,0.12"];
+ edge [color="#475569", fontname="DejaVu Sans", fontsize=10, arrowsize=0.7];
+ subgraph cluster_local {label="Local Python sensor simulator"; color="#CBD5E1"; style="rounded"; fontname="DejaVu Sans"; fontsize=13;
+  d [label="Dow's Lake\ndows-lake"]; f [label="Fifth Avenue\nfifth-avenue"]; n [label="NAC\nnac"]; {rank=same; d; f; n;}}
+ subgraph cluster_azure {label="Microsoft Azure"; color="#93C5FD"; style="rounded"; fontname="DejaVu Sans"; fontsize=13;
+  hub [label="Azure IoT Hub\nTelemetry ingestion",fillcolor="#EFF6FF",color="#2563EB"];
+  asa [label="Azure Stream Analytics\n5-minute tumbling windows\nAggregations and safety status",fillcolor="#EFF6FF",color="#2563EB"];
+  cosmos [label="Azure Cosmos DB for NoSQL\nRideauCanalDB / SensorAggregations\nPartition key: /location",fillcolor="#EFF6FF",color="#2563EB"];
+  blob [label="Azure Blob Storage\nhistorical-data\nLine-separated JSON",fillcolor="#EFF6FF",color="#2563EB"];
+  app [label="Azure App Service (Linux)\nNode.js / Express REST API\nGET /api/dashboard",fillcolor="#ECFDF5",color="#047857"];
+  hub -> asa [label="JSON telemetry"];
+  asa -> cosmos [label="Aggregated documents"];
+  asa -> blob [label="Historical archive"];
+  {rank=same; cosmos; blob;}
+  cosmos -> app [dir=both,label="SDK queries / results"];
+ }
+ browser [label="Web browser\nThree location cards + Chart.js\nRefresh every 30 seconds",fillcolor="#ECFDF5",color="#047857"];
+ d -> hub; f -> hub [label="JSON every 10 s per device"] ; n -> hub;
+ app -> browser [dir=both,label="HTTPS / JSON"];
+}
