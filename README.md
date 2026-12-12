@@ -100,8 +100,6 @@ The dashboard reported Online and the overall simulated safety status was Unsafe
 | 7. Local web app | [Local dashboard](screenshots/07-dashboard-local.png) |
 | 8. Cloud deployment | [Azure dashboard](screenshots/08-dashboard-azure.png) |
 
-![Azure dashboard with current data](screenshots/08-dashboard-azure.png)
-
 ### Stale data test and recovery
 
 At 21:59 ET, the newest aggregation was from 21:25 ET. All three locations displayed Unknown and the system displayed Degraded. After new telemetry was processed, the dashboard showed a 22:00 aggregation at 22:02 ET, and the system returned to Online with Safe, Caution and Unsafe labels. This demonstrates the distinction between connectivity to Cosmos DB and availability of fresh readings.
