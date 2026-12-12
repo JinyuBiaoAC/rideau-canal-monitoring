@@ -62,7 +62,7 @@ The app was deployed to Linux App Service in Sweden Central, using Node.js 22 LT
 
 ## Video Demonstration
 
-VIDEO_URL_PENDING – replace with the unlisted YouTube link after recording (maximum 10 minutes).
+[Demo](https://youtu.be/SHW8yqAvV-Y)
 
 ## Setup Instructions
 
